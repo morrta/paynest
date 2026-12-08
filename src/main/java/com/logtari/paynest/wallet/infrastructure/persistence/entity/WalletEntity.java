@@ -32,9 +32,10 @@ public class WalletEntity {
     @Column(nullable = false, length = 3)
     private String currency;
 
+    // Wrapper type on purpose: a null version tells Spring Data / Hibernate the entity is new (INSERT)
     @Version
     @Column(nullable = false)
-    private long version;
+    private Long version;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

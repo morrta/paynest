@@ -83,6 +83,17 @@ class MoneyOperationsServiceIT {
         assertThat(balanceOf(walletId)).isEqualByComparingTo("100.00");
     }
 
+    @Test
+    void sequential_operations_on_same_wallet_should_all_succeed() {
+        WalletId walletId = walletWithBalance("100.00");
+
+        depositMoneyService.execute(walletId, Money.euros(new BigDecimal("50.00")));
+        withdrawMoneyService.execute(walletId, Money.euros(new BigDecimal("30.00")));
+        withdrawMoneyService.execute(walletId, Money.euros(new BigDecimal("20.00")));
+
+        assertThat(balanceOf(walletId)).isEqualByComparingTo("100.00");
+    }
+
     //Concurrency test:
     @Test
     void concurrent_withdrawals_should_not_corrupt_balance() throws Exception{

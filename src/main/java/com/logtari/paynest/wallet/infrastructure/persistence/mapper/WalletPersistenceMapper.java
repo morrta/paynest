@@ -17,6 +17,8 @@ public class WalletPersistenceMapper {
                 .customerId(wallet.getOwnerId().customerId())
                 .balance(wallet.getBalance().amount())
                 .currency(wallet.getBalance().currency().name())
+                // null => new wallet (INSERT); otherwise UPDATE ... WHERE version = <version it was loaded at>
+                .version(wallet.getVersion())
                 .build();
     }
 
@@ -25,7 +27,8 @@ public class WalletPersistenceMapper {
         return Wallet.reconstitute(
                 new WalletId(entity.getId()),
                 new CustomerId(entity.getCustomerId()),
-                new Money(entity.getBalance(), Currency.valueOf(entity.getCurrency()))
+                new Money(entity.getBalance(), Currency.valueOf(entity.getCurrency())),
+                entity.getVersion()
         );
     }
 }
